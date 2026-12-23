@@ -1,29 +1,29 @@
-# Pyramid-Based Mesh Refinement for 3D Human Reconstruction in Body Language Assessment
+# HuEmo: Full-Body Mesh Recovery with Geometric Alignment and Emotion-Aware Facial Reconstruction
 
-<img style="max-width: 100%;" src="https://github.com/swerizwan/PMRR/blob/main/resources/wax.png" alt="Title Overview">
+<img style="max-width: 100%;" src="https://github.com/swerizwan/huemo/blob/main/resources/wax.png" alt="Title Overview">
 
 # Overview
 
-This work introduces a Pyramid-based Mesh Refinement Reconstruction (PMRR) framework for accurate 3D human mesh reconstruction from a single image. The proposed method iteratively refines mesh parameters using multi-scale features to improve mesh-image alignment. It further incorporates emotional stability loss to maintain facial expression consistency and applies pixel-wise supervision to enhance feature quality. These improvements enable reliable analysis of body gestures, hand postures, and facial expressions for body language assessment.
+HuEmo is a reliability-aware framework for reconstructing full-body 3D human meshes from a single RGB image. It integrates visibility- and uncertainty-aware alignment, hierarchical cross-component compatibility modeling, and geometry-aware facial refinement to improve mesh accuracy, anatomical consistency, and facial expression preservation. By incorporating perceptual emotion supervision, HuEmo maintains expressive facial details while ensuring geometrically coherent body reconstruction. The framework is evaluated on 3DPW, COCO, and AffectNet, demonstrating competitive performance in 3D mesh reconstruction, 2D keypoint localization, and facial affect prediction.
 
 # 👁️💬 Architecture
 
-The comprehensive pipeline of the RealMock framework.
+The comprehensive pipeline of the HuEmo framework.
 
-<img style="max-width: 100%;" src="https://github.com/swerizwan/PMRR/blob/main/resources/architecture.jpg" alt="PMRR Overview">
+<img style="max-width: 100%;" src="https://github.com/swerizwan/huemo/blob/main/resources/architecture.jpg" alt="huemo Overview">
 
-# PMRR Environment Setup
+# huemo Environment Setup
 
-We evaluated PMRR using PVE, MPJPE, PA-MPJPE, and AP metrics on the COCO and 3DPW datasets. The method was compared against existing approaches, demonstrating superior performance in 3D pose and shape estimation.
+We evaluated huemo using PVE, MPJPE, PA-MPJPE, and AP metrics on the COCO and 3DPW datasets. The method was compared against existing approaches, demonstrating superior performance in 3D pose and 3D human meshes.
 
-The instructions for setting up a Conda environment named `pmrr` with the required dependencies:
+The instructions for setting up a Conda environment named `huemo` with the required dependencies:
 
 ## Requirements
 
 - Python 3.8
 ```
-conda create --no-default-packages -n pmrr python=3.8
-conda activate pmrr
+conda create --no-default-packages -n huemo python=3.8
+conda activate huemo
 ```
 
 ### Packages
@@ -94,13 +94,9 @@ COCO (Common Objects in Context) is a large-scale dataset designed for object de
 
 3DPW (3D Poses in the Wild) is a dataset containing outdoor video sequences with accurate 3D human poses captured using IMUs and cameras. It is widely used to evaluate 3D body posture and gesture recognition in natural environments. You can download the dataset from the [official 3DPW website](https://virtualhumans.mpi-inf.mpg.de/3DPW/).
 
-### IEMOCAP
-
-IEMOCAP (Interactive Emotional Dyadic Motion Capture) is a multimodal dataset containing acted conversational recordings with annotated emotional expressions. You can download the dataset from the [official 3DPW website](https://sail.usc.edu/iemocap/).
-
 ### AffectNet
 
-AffectNet is a large-scale facial expression dataset collected from the internet, containing images annotated with discrete emotion categories and valence-arousal labels.You can download the dataset from the [official 3DPW website](https://mohammadmahoor.com/pages/databases/affectnet/).
+AffectNet is a large-scale facial expression dataset collected from the internet, containing images annotated with discrete emotion categories and valence-arousal labels. You can download the dataset from the [official 3DPW website](https://mohammadmahoor.com/pages/databases/affectnet/).
 
 ## Preview of Demo Results:
 
@@ -111,7 +107,7 @@ python3 run_demo.py --checkpoint=files/pretrained_model/emo_body_lang_checkpoint
 ```
 
 <p align="center">
-    <img style="max-width: 100%;" src="https://github.com/swerizwan/PMRR/blob/main/resources/image.png" alt="PMRR Overview">
+    <img style="max-width: 100%;" src="https://github.com/swerizwan/huemo/blob/main/resources/image.png" alt="huemo Overview">
 </p>
 
 ### For Video Input:
@@ -121,12 +117,12 @@ python3 run_demo.py --checkpoint=files/pretrained_model/emo_body_lang_checkpoint
 ```
 
 <p align="center">
-    <img style="max-width: 100%;" src="https://github.com/swerizwan/PMRR/blob/main/resources/image.gif" alt="PMRR Overview">
+    <img style="max-width: 100%;" src="https://github.com/swerizwan/huemo/blob/main/resources/image.gif" alt="huemo Overview">
 </p>
 
 ## Training
 
-We can monitor the training process by setting up a TensorBoard in the directory `./logs`.
+We can monitor the training process by setting up TensorBoard in the directory `./logs`.
 
 ```
 CUDA_VISIBLE_DEVICES=0 python3 trainer.py --regressor emo_body_lang --single_dataset --misc TRAIN.BATCH_SIZE 64
